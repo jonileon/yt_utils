@@ -107,10 +107,46 @@ function remove_shorts_on_reload() {
     })
 }
 
+function remove_video_suggestions_watch() {
+    const interval = setInterval(() => {
+    const suggestion_bar = document.getElementById('secondary-inner');
+        if (suggestion_bar) {
+            console.log('found suggestion bar')
+            suggestion_bar.remove();
+            clearInterval(interval);
+        }
+
+    }, 50)
+}
+
+function remove_video_suggestions_home() {
+    const interval = setInterval(() => {
+    const suggestion_bar = document.getElementById('contents');
+        if (suggestion_bar) {
+            console.log('found suggestions')
+            suggestion_bar.remove();
+            clearInterval(interval);
+        }
+
+    }, 50)
+}
+
+function remove_video_suggestions_on_reload() {
+    path = location.pathname;
+    if (path === '/watch') {
+        remove_video_suggestions_watch();
+    }
+    if (path === '/') {
+        remove_video_suggestions_home();
+    }
+}
+
 remove_shorts_on_reload();
+remove_video_suggestions_on_reload();
 window.addEventListener('yt-navigate', () => {
     console.log('navigated to:')
     remove_shorts_on_reload();
+    remove_video_suggestions_on_reload();
 })
 
 //[TODO] add automatic switching to ov audio track
